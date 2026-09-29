@@ -1,0 +1,1 @@
+# Intelligent-crop-yield-prediction-using-satellite-images-and-weather-data
