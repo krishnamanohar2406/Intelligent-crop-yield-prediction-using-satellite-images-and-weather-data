@@ -3,3 +3,4 @@ uvicorn
 earthengine-api
 pydantic
 python-dotenv
+requests

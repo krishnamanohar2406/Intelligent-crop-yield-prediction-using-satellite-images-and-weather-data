@@ -57,8 +57,8 @@ export default function TimeSeriesChart({ data, activeIndices }: TimeSeriesChart
   };
 
   return (
-    <div className="w-full h-full min-h-[400px]">
-      <ResponsiveContainer width="100%" height="100%">
+    <div className="w-full">
+      <ResponsiveContainer width="100%" height={400}>
         <LineChart
           data={data}
           margin={{

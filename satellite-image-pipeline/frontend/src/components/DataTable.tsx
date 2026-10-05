@@ -74,7 +74,7 @@ export default function DataTable({ data }: DataTableProps) {
           onClick={downloadCSV}
           className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-1.5 rounded text-sm font-medium transition"
         >
-          Download CSV
+          DOWNLOAD SENTINEL-2 CSV
         </button>
       </div>
       
