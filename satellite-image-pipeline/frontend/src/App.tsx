@@ -4,12 +4,15 @@ import MapComponent from './components/MapComponent';
 import Dashboard from './components/Dashboard';
 import WeatherDashboard from './components/WeatherDashboard';
 import SoilDashboard from './components/SoilDashboard';
+import SentinelImagery from './components/SentinelImagery';
 
 function App() {
   const [polygon, setPolygon] = useState<any>(null);
   const [startDate, setStartDate] = useState('2020-01-01');
   const [endDate, setEndDate] = useState('2025-12-31');
   const [cloudThreshold, setCloudThreshold] = useState(20);
+  
+  const [activeTileLayer, setActiveTileLayer] = useState<{url: string; opacity: number} | null>(null);
   
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -53,6 +56,7 @@ function App() {
     setSentinelResults(null);
     setWeatherResults(null);
     setSoilResults(null);
+    setActiveTileLayer(null);
     
     setLoadStatus({
       sentinel: false,
@@ -186,8 +190,8 @@ function App() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-1 bg-white p-4 rounded-lg shadow-sm border border-gray-200 h-[500px] flex flex-col sticky top-24">
             <h2 className="text-lg font-bold mb-2">Location / Field Map</h2>
-            <div className="flex-grow rounded overflow-hidden border border-gray-300">
-              <MapComponent onPolygonComplete={setPolygon} />
+            <div className="flex-grow rounded overflow-hidden border border-gray-300 z-0">
+              <MapComponent onPolygonComplete={setPolygon} activeTileLayer={activeTileLayer} />
             </div>
             {polygon && (
               <div className="mt-4 text-sm bg-gray-50 p-3 rounded border border-gray-200">
@@ -242,6 +246,14 @@ function App() {
                 {/* 1. SENTINEL-2 */}
                 <div id="sentinel-section">
                   <Dashboard results={sentinelResults} />
+                  
+                  {/* NEW: Sentinel-2 Multispectral Imagery */}
+                  <SentinelImagery 
+                    timeseries={sentinelResults.timeseries} 
+                    polygon={polygon} 
+                    cloudThreshold={cloudThreshold} 
+                    onTileLayerChange={setActiveTileLayer}
+                  />
                 </div>
 
                 {/* 2. WEATHER */}

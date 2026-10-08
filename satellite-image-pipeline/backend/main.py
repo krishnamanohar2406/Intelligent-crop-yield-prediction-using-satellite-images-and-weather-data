@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 from dotenv import load_dotenv
 
-from routers import sentinel, weather, soil
+from routers import sentinel, weather, soil, sentinel_images
 from services.sentinel_service import init_gee
 
 load_dotenv()
@@ -20,6 +20,7 @@ app.add_middleware(
 )
 
 app.include_router(sentinel.router, prefix="/api/sentinel", tags=["Sentinel-2"])
+app.include_router(sentinel_images.router, prefix="/api/sentinel-images", tags=["Sentinel-2 Images"])
 app.include_router(weather.router, prefix="/api/weather", tags=["Weather"])
 app.include_router(soil.router, prefix="/api/soil", tags=["Soil"])
 

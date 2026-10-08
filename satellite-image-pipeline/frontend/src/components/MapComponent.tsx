@@ -137,9 +137,10 @@ function DrawControl({ onPolygonComplete, featureGroupRef }: any) {
 
 interface MapComponentProps {
   onPolygonComplete: (geoJson: any) => void;
+  activeTileLayer?: { url: string; opacity: number } | null;
 }
 
-export default function MapComponent({ onPolygonComplete }: MapComponentProps) {
+export default function MapComponent({ onPolygonComplete, activeTileLayer }: MapComponentProps) {
   const featureGroupRef = useRef<L.FeatureGroup>(null);
 
   return (
@@ -163,6 +164,14 @@ export default function MapComponent({ onPolygonComplete }: MapComponentProps) {
             />
           </LayersControl.BaseLayer>
         </LayersControl>
+        
+        {activeTileLayer && (
+          <TileLayer
+            url={activeTileLayer.url}
+            opacity={activeTileLayer.opacity}
+            zIndex={10}
+          />
+        )}
         
         <MapSearch />
 

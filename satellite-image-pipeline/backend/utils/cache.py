@@ -2,6 +2,7 @@ import hashlib
 import json
 
 SOIL_CACHE = {}
+IMAGE_CACHE = {}
 
 def get_geometry_hash(geometry: dict) -> str:
     # Deterministic hash of geometry
@@ -13,3 +14,9 @@ def get_soil_cache(geom_hash: str):
 
 def set_soil_cache(geom_hash: str, data: dict):
     SOIL_CACHE[geom_hash] = data
+
+def get_image_cache(cache_key: str):
+    return IMAGE_CACHE.get(cache_key)
+
+def set_image_cache(cache_key: str, data: dict):
+    IMAGE_CACHE[cache_key] = data
